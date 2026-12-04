@@ -1,0 +1,16 @@
+TailRadar scan scan-20261204-1501
+Generated: 2026-12-04T15:05:39.554Z UTC / 2026-12-04T22:05:39.554+07:00 WIB
+Duration: 227.1s
+CoinGecko tier: keyless-demo — calls used: 19 (cache hits: 0, 429s: 0)
+Solana RPC: https://api.mainnet-beta.solana.com — calls: 60
+Tokens: scanned 15 — verified 15 — suspicious 0 — unverified 0 — not-a-solana-token 0
+Top 5 by score:
+  #1 ACT — score 79/100 — verified — mcap $7.24M — vol $25.16M
+  #2 VINE — score 79/100 — verified — mcap $7.79M — vol $11.75M
+  #3 FIGHT — score 79/100 — verified — mcap $45.18M — vol $65.42M
+  #4 ZARU — score 75/100 — verified — mcap $2.57M — vol $10.93M
+  #5 PORTAL — score 75/100 — verified — mcap $9.79M — vol $20.67M
+Notes: 
+  - Freshness is partial on Demo tier: /coins/list/new is Analyst-only, so the newly-listed +3 is scored 0 with a reason on every token.
+  - Candidate filter: mcap $100k–$150M, 24h volume ≥$20k, stablecoins/wrapped excluded (38 removed); ranked by volume/mcap ratio, top 15 scanned.
+Output: /home/hatch/workspace/long-tail-coingecko/tailradar/public/radar.json

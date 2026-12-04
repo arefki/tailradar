@@ -1,0 +1,4 @@
+# Secrets + generated cache — never commit.
+.env
+agent/.cache/
+node_modules/

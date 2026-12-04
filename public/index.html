@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailRadar — Long-tail scout agent for Solana</title>
+<meta name="description" content="TailRadar is an AI scout agent that ranks long-tail Solana tokens from CoinGecko data, verified on-chain. Observe, verify, score, alert.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="radar-dot"></span></div>
+      <div>
+        <h1>TailRadar</h1>
+        <p class="subtitle">Long-tail scout agent for Solana &mdash; observe &middot; verify &middot; score &middot; alert</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="sample-badge" class="badge badge-sample" hidden>SAMPLE DATA</span>
+      <button id="wallet-btn" type="button" class="btn btn-wallet">Connect wallet</button>
+      <p id="wallet-hint" class="wallet-hint" hidden>Install Phantom to sign your watchlist (optional &mdash; watchlist works unsigned too).</p>
+      <p id="wallet-status" class="wallet-status" hidden></p>
+    </div>
+  </div>
+  <div class="status-bar" id="status-bar" aria-live="polite">
+    <span class="status-item"><span class="label">Agent status</span><span id="status-agent">Loading scan&hellip;</span></span>
+    <span class="status-item"><span class="label">Last scan</span><span id="status-scan">—</span></span>
+    <span class="status-item"><span class="label">Scan ID</span><span id="status-scanid">—</span></span>
+    <span class="status-item"><span class="label">CoinGecko tier</span><span id="status-tier">—</span></span>
+    <span class="status-item"><span class="label">API calls</span><span id="status-calls">—</span></span>
+    <span class="status-item"><span class="label">Tokens</span><span id="status-count">—</span></span>
+    <span class="status-item attribution">Powered by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a></span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel controls" aria-label="Radar controls">
+    <div class="control-group">
+      <label for="sort-select">Sort by</label>
+      <select id="sort-select">
+        <option value="score">Score (high to low)</option>
+        <option value="market_cap_usd">Market cap (high to low)</option>
+        <option value="volume_24h_usd">24h volume (high to low)</option>
+        <option value="price_change_24h">24h % change (high to low)</option>
+      </select>
+    </div>
+    <div class="control-group" role="group" aria-label="Filter tokens">
+      <span class="control-label" id="filter-label">Filter</span>
+      <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+        <button type="button" class="btn btn-filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="btn btn-filter" data-filter="verified" aria-pressed="false">Verified only</button>
+        <button type="button" class="btn btn-filter" data-filter="watchlist" aria-pressed="false">Watchlist only</button>
+      </div>
+    </div>
+    <div class="control-group control-search">
+      <label for="search-input">Search</label>
+      <input id="search-input" type="search" placeholder="Symbol, name, or mint address" autocomplete="off">
+    </div>
+  </section>
+
+  <div id="error-state" class="error-state" hidden>
+    <h2>No scan yet</h2>
+    <p>No <code>radar.json</code> could be loaded. Run the agent to produce a scan:</p>
+    <p><code>node agent/run-scan.mjs</code></p>
+    <p class="error-detail" id="error-detail"></p>
+  </div>
+
+  <div class="content-grid" id="content-grid" hidden>
+    <section class="panel radar-panel" aria-label="Radar list">
+      <h2 class="section-title">Radar <span id="result-count" class="result-count"></span></h2>
+      <ul id="radar-list" class="radar-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>No tokens match the current filter or search.</p>
+    </section>
+
+    <aside class="panel detail-panel" id="detail-panel" aria-label="Token detail" aria-live="polite">
+      <p class="detail-placeholder">Select a token from the radar to see its full score breakdown and on-chain verification.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>On-chain verification via Solana public RPC (read-only). Data snapshot &mdash; refresh by re-running the agent.</p>
+  <p>Powered by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> &middot; TailRadar is a Long Tail hackathon project (AI Agents track).</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
