@@ -1,17 +1,19 @@
 {
-  "generated_at": "2026-12-04T15:05:39.554Z",
-  "generated_at_wib": "2026-12-04T22:05:39.554+07:00",
-  "scan_id": "scan-20261204-1501",
+  "generated_at": "2026-12-04T18:24:09.645Z",
+  "generated_at_wib": "2026-12-05T01:24:09.645+07:00",
+  "scan_id": "scan-20261204-1822",
   "sources": {
     "coingecko": {
-      "tier": "keyless-demo",
-      "calls_used": 19,
+      "tier": "analyst-pro",
+      "calls_used": 20,
       "endpoints": [
         "/coins/act-i-the-ai-prophecy",
         "/coins/coinbase-xstock",
         "/coins/costco-ondo-tokenized-stock",
         "/coins/elizaos",
         "/coins/fight-2",
+        "/coins/float",
+        "/coins/list/new",
         "/coins/markets",
         "/coins/mcdonald-s-xstock",
         "/coins/micron-technology-backpack-securities",
@@ -22,7 +24,6 @@
         "/coins/sk-hynix-backpack-securities",
         "/coins/vine",
         "/coins/zar-universal",
-        "/coins/zeus-network",
         "/search/trending"
       ]
     },
@@ -39,11 +40,11 @@
       "name": "Act I The AI Prophecy",
       "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
       "image": "https://coin-images.coingecko.com/coins/images/50984/large/ai_prophecy.jpg?1729653897",
-      "price_usd": 0.0076375,
-      "price_change_24h": 15.51948,
-      "market_cap_usd": 7237242,
-      "volume_24h_usd": 25158814,
-      "volume_mcap_ratio": 3.4763,
+      "price_usd": 0.00756548,
+      "price_change_24h": 16.19557,
+      "market_cap_usd": 7173762,
+      "volume_24h_usd": 26487755,
+      "volume_mcap_ratio": 3.6923,
       "trending": false,
       "score": 79,
       "verdict": "verified",
@@ -52,28 +53,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "3.48",
-          "reason": "Volume is 3.48x market cap in 24h — very heavy trading for its size.",
+          "value": "3.69",
+          "reason": "Volume is 3.69x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:02:48.255Z"
+          "at": "2026-12-04T18:22:20.592Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "7237242",
-          "reason": "Market cap $7.24M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "7173762",
+          "reason": "Market cap $7.17M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:02:48.255Z"
+          "at": "2026-12-04T18:22:20.592Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 20,
-          "value": "25158814",
-          "reason": "24h volume $25.16M — deep liquidity, easy to enter and exit.",
+          "value": "26487755",
+          "reason": "24h volume $26.49M — deep liquidity, easy to enter and exit.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:02:48.255Z"
+          "at": "2026-12-04T18:22:20.592Z"
         },
         {
           "component": "holder_spread",
@@ -82,16 +83,16 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:02:48.255Z"
+          "at": "2026-12-04T18:22:20.592Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 4,
-          "value": "24h 15.5%",
-          "reason": "up 15.5% in 24h (+4); newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h 16.2%",
+          "reason": "up 16.2% in 24h (+4); not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:02:48.255Z"
+          "at": "2026-12-04T18:22:20.592Z"
         }
       ],
       "onchain": {
@@ -101,60 +102,60 @@
         "mint_authority": null,
         "freeze_authority": null,
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:02:54.975Z",
+        "checked_at": "2026-12-04T18:22:22.903Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral."
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe."
         ]
       },
       "sources": {
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:03:01.436Z"
+      "updated_at": "2026-12-04T18:22:29.014Z"
     },
     {
       "rank": 2,
-      "id": "vine",
-      "symbol": "VINE",
-      "name": "Vine",
-      "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
-      "image": "https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg?1737613523",
-      "price_usd": 0.00780242,
-      "price_change_24h": 7.47989,
-      "market_cap_usd": 7788379,
-      "volume_24h_usd": 11748107,
-      "volume_mcap_ratio": 1.5084,
+      "id": "pois",
+      "symbol": "POIS",
+      "name": "Pois",
+      "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+      "image": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
+      "price_usd": 0.00199878,
+      "price_change_24h": 157.46109,
+      "market_cap_usd": 1995546,
+      "volume_24h_usd": 3203689,
+      "volume_mcap_ratio": 1.6054,
       "trending": false,
-      "score": 79,
+      "score": 77,
       "verdict": "verified",
       "score_breakdown": [
         {
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "1.51",
-          "reason": "Volume is 1.51x market cap in 24h — very heavy trading for its size.",
+          "value": "1.61",
+          "reason": "Volume is 1.61x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:40.011Z"
+          "at": "2026-12-04T18:23:19.285Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "7788379",
-          "reason": "Market cap $7.79M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "1995546",
+          "reason": "Market cap $2.00M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:40.011Z"
+          "at": "2026-12-04T18:23:19.285Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
-          "points": 20,
-          "value": "11748107",
-          "reason": "24h volume $11.75M — deep liquidity, easy to enter and exit.",
+          "points": 15,
+          "value": "3203689",
+          "reason": "24h volume $3.20M — good liquidity.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:40.011Z"
+          "at": "2026-12-04T18:23:19.285Z"
         },
         {
           "component": "holder_spread",
@@ -163,131 +164,49 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:04:40.011Z"
+          "at": "2026-12-04T18:23:19.285Z"
         },
         {
           "component": "freshness",
           "weight": 15,
-          "points": 4,
-          "value": "24h 7.5%",
-          "reason": "up 7.5% in 24h (+4); newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "points": 7,
+          "value": "24h 157.5%",
+          "reason": "up 157.5% in 24h (+4); newly listed on CoinGecko (+3).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:04:40.011Z"
+          "at": "2026-12-04T18:23:19.285Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "999954400463727",
+        "supply": "998382054383558",
         "decimals": 6,
         "mint_authority": null,
         "freeze_authority": null,
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:04:46.463Z",
+        "checked_at": "2026-12-04T18:23:21.981Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral."
+          "Top-10 holder share could not be read from the RPC (fetch failed) — holder spread scored neutral (10/20) rather than assumed safe."
         ]
       },
       "sources": {
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:04:51.298Z"
+      "updated_at": "2026-12-04T18:23:27.264Z"
     },
     {
       "rank": 3,
-      "id": "fight-2",
-      "symbol": "FIGHT",
-      "name": "FIGHT",
-      "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
-      "image": "https://coin-images.coingecko.com/coins/images/70650/large/FIGHT_Token_Icon_200x200.png?1762972217",
-      "price_usd": 0.02203868,
-      "price_change_24h": 6.53615,
-      "market_cap_usd": 45179295,
-      "volume_24h_usd": 65418237,
-      "volume_mcap_ratio": 1.448,
-      "trending": false,
-      "score": 79,
-      "verdict": "verified",
-      "score_breakdown": [
-        {
-          "component": "volume_spike",
-          "weight": 25,
-          "points": 25,
-          "value": "1.45",
-          "reason": "Volume is 1.45x market cap in 24h — very heavy trading for its size.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:04.560Z"
-        },
-        {
-          "component": "mcap_band",
-          "weight": 20,
-          "points": 20,
-          "value": "45179295",
-          "reason": "Market cap $45.18M sits in the sweet spot ($1M–$50M) for long-tail upside.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:04.560Z"
-        },
-        {
-          "component": "liquidity",
-          "weight": 20,
-          "points": 20,
-          "value": "65418237",
-          "reason": "24h volume $65.42M — deep liquidity, easy to enter and exit.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:04.560Z"
-        },
-        {
-          "component": "holder_spread",
-          "weight": 20,
-          "points": 10,
-          "value": "unknown",
-          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
-          "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:05:04.560Z"
-        },
-        {
-          "component": "freshness",
-          "weight": 15,
-          "points": 4,
-          "value": "24h 6.5%",
-          "reason": "up 6.5% in 24h (+4); newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
-          "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:05:04.560Z"
-        }
-      ],
-      "onchain": {
-        "mint_exists": true,
-        "supply": "8945199435407193488",
-        "decimals": 9,
-        "mint_authority": "active",
-        "freeze_authority": null,
-        "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:05:10.724Z",
-        "rpc_ok": true,
-        "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
-          "Mint authority still active — supply can increase; the team can mint more tokens."
-        ]
-      },
-      "sources": {
-        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
-        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
-      },
-      "updated_at": "2026-12-04T15:05:16.042Z"
-    },
-    {
-      "rank": 4,
       "id": "zar-universal",
       "symbol": "ZARU",
       "name": "ZAR Universal",
       "mint": "2WvREMqcoxtGuKTyyuzVMH7xDkeH8mY6phduvUofPRXN",
       "image": "https://coin-images.coingecko.com/coins/images/102176926/large/ZARU_Symbol_Primary.png?1789035266",
-      "price_usd": 0.057182,
-      "price_change_24h": -0.03648,
-      "market_cap_usd": 2573429,
-      "volume_24h_usd": 10931671,
-      "volume_mcap_ratio": 4.2479,
+      "price_usd": 0.057133,
+      "price_change_24h": -0.1614,
+      "market_cap_usd": 2355307,
+      "volume_24h_usd": 10453685,
+      "volume_mcap_ratio": 4.4384,
       "trending": false,
       "score": 75,
       "verdict": "verified",
@@ -296,28 +215,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "4.25",
-          "reason": "Volume is 4.25x market cap in 24h — very heavy trading for its size.",
+          "value": "4.44",
+          "reason": "Volume is 4.44x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:02:30.963Z"
+          "at": "2026-12-04T18:22:12.402Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "2573429",
-          "reason": "Market cap $2.57M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "2355307",
+          "reason": "Market cap $2.36M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:02:30.963Z"
+          "at": "2026-12-04T18:22:12.402Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 20,
-          "value": "10931671",
-          "reason": "24h volume $10.93M — deep liquidity, easy to enter and exit.",
+          "value": "10453685",
+          "reason": "24h volume $10.45M — deep liquidity, easy to enter and exit.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:02:30.963Z"
+          "at": "2026-12-04T18:22:12.402Z"
         },
         {
           "component": "holder_spread",
@@ -326,29 +245,29 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:02:30.963Z"
+          "at": "2026-12-04T18:22:12.402Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h -0.0%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h -0.2%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:02:30.963Z"
+          "at": "2026-12-04T18:22:12.402Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "45003952054140",
+        "supply": "41224811234140",
         "decimals": 6,
         "mint_authority": "active",
         "freeze_authority": "active",
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:02:42.928Z",
+        "checked_at": "2026-12-04T18:22:14.311Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
+          "Top-10 holder share could not be read from the RPC (fetch failed) — holder spread scored neutral (10/20) rather than assumed safe.",
           "Mint authority still active — supply can increase; the team can mint more tokens.",
           "Freeze authority still active — token accounts can be frozen by the authority holder."
         ]
@@ -357,20 +276,20 @@
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:02:48.255Z"
+      "updated_at": "2026-12-04T18:22:20.592Z"
     },
     {
-      "rank": 5,
+      "rank": 4,
       "id": "portal-2",
       "symbol": "PORTAL",
       "name": "Portal",
       "mint": "FMQjDvT1GztVxdvYgMBEde4L54fftFGx9m5GmbqeJGM5",
       "image": "https://coin-images.coingecko.com/coins/images/35436/large/portal.jpeg?1708590254",
-      "price_usd": 0.01099515,
-      "price_change_24h": -1.49529,
-      "market_cap_usd": 9787055,
-      "volume_24h_usd": 20666132,
-      "volume_mcap_ratio": 2.1116,
+      "price_usd": 0.01076947,
+      "price_change_24h": 0.21365,
+      "market_cap_usd": 9596111,
+      "volume_24h_usd": 21467457,
+      "volume_mcap_ratio": 2.2371,
       "trending": false,
       "score": 75,
       "verdict": "verified",
@@ -379,28 +298,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "2.11",
-          "reason": "Volume is 2.11x market cap in 24h — very heavy trading for its size.",
+          "value": "2.24",
+          "reason": "Volume is 2.24x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:20.370Z"
+          "at": "2026-12-04T18:22:29.014Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "9787055",
-          "reason": "Market cap $9.79M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "9596111",
+          "reason": "Market cap $9.60M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:20.370Z"
+          "at": "2026-12-04T18:22:29.014Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 20,
-          "value": "20666132",
-          "reason": "24h volume $20.67M — deep liquidity, easy to enter and exit.",
+          "value": "21467457",
+          "reason": "24h volume $21.47M — deep liquidity, easy to enter and exit.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:20.370Z"
+          "at": "2026-12-04T18:22:29.014Z"
         },
         {
           "component": "holder_spread",
@@ -409,16 +328,16 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:03:20.370Z"
+          "at": "2026-12-04T18:22:29.014Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h -1.5%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h 0.2%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:03:20.370Z"
+          "at": "2026-12-04T18:22:29.014Z"
         }
       ],
       "onchain": {
@@ -428,10 +347,10 @@
         "mint_authority": "active",
         "freeze_authority": null,
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:03:23.470Z",
+        "checked_at": "2026-12-04T18:22:31.424Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
           "Mint authority still active — supply can increase; the team can mint more tokens."
         ]
       },
@@ -439,184 +358,20 @@
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:03:28.333Z"
+      "updated_at": "2026-12-04T18:22:38.020Z"
     },
     {
-      "rank": 6,
-      "id": "sk-hynix-backpack-securities",
-      "symbol": "SKHY",
-      "name": "SK Hynix (Backpack Securities)",
-      "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
-      "image": "https://coin-images.coingecko.com/coins/images/102174381/large/images_%281%29.png?1783504523",
-      "price_usd": 132.72,
-      "price_change_24h": -4.0128,
-      "market_cap_usd": 2857853,
-      "volume_24h_usd": 5371867,
-      "volume_mcap_ratio": 1.8797,
-      "trending": false,
-      "score": 75,
-      "verdict": "verified",
-      "score_breakdown": [
-        {
-          "component": "volume_spike",
-          "weight": 25,
-          "points": 25,
-          "value": "1.88",
-          "reason": "Volume is 1.88x market cap in 24h — very heavy trading for its size.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:39.931Z"
-        },
-        {
-          "component": "mcap_band",
-          "weight": 20,
-          "points": 20,
-          "value": "2857853",
-          "reason": "Market cap $2.86M sits in the sweet spot ($1M–$50M) for long-tail upside.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:39.931Z"
-        },
-        {
-          "component": "liquidity",
-          "weight": 20,
-          "points": 20,
-          "value": "5371867",
-          "reason": "24h volume $5.37M — deep liquidity, easy to enter and exit.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:39.931Z"
-        },
-        {
-          "component": "holder_spread",
-          "weight": 20,
-          "points": 10,
-          "value": "unknown",
-          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
-          "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:03:39.931Z"
-        },
-        {
-          "component": "freshness",
-          "weight": 15,
-          "points": 0,
-          "value": "24h -4.0%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
-          "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:03:39.931Z"
-        }
-      ],
-      "onchain": {
-        "mint_exists": true,
-        "supply": "21740746735",
-        "decimals": 6,
-        "mint_authority": "active",
-        "freeze_authority": "active",
-        "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:03:47.800Z",
-        "rpc_ok": true,
-        "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
-          "Mint authority still active — supply can increase; the team can mint more tokens.",
-          "Freeze authority still active — token accounts can be frozen by the authority holder."
-        ]
-      },
-      "sources": {
-        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
-        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
-      },
-      "updated_at": "2026-12-04T15:03:52.929Z"
-    },
-    {
-      "rank": 7,
-      "id": "zeus-network",
-      "symbol": "ZEUS",
-      "name": "Zeus Network",
-      "mint": "ZEUS1aR7aX8DFFJf5QjWj2ftDDdNTroMNGo8YoQm3Gq",
-      "image": "https://coin-images.coingecko.com/coins/images/36692/large/logo-v1.png?1712427948",
-      "price_usd": 0.00417912,
-      "price_change_24h": -12.30628,
-      "market_cap_usd": 3892073,
-      "volume_24h_usd": 7206989,
-      "volume_mcap_ratio": 1.8517,
-      "trending": false,
-      "score": 75,
-      "verdict": "verified",
-      "score_breakdown": [
-        {
-          "component": "volume_spike",
-          "weight": 25,
-          "points": 25,
-          "value": "1.85",
-          "reason": "Volume is 1.85x market cap in 24h — very heavy trading for its size.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:52.929Z"
-        },
-        {
-          "component": "mcap_band",
-          "weight": 20,
-          "points": 20,
-          "value": "3892073",
-          "reason": "Market cap $3.89M sits in the sweet spot ($1M–$50M) for long-tail upside.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:52.929Z"
-        },
-        {
-          "component": "liquidity",
-          "weight": 20,
-          "points": 20,
-          "value": "7206989",
-          "reason": "24h volume $7.21M — deep liquidity, easy to enter and exit.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:52.929Z"
-        },
-        {
-          "component": "holder_spread",
-          "weight": 20,
-          "points": 10,
-          "value": "unknown",
-          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
-          "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:03:52.929Z"
-        },
-        {
-          "component": "freshness",
-          "weight": 15,
-          "points": 0,
-          "value": "24h -12.3%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
-          "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:03:52.929Z"
-        }
-      ],
-      "onchain": {
-        "mint_exists": true,
-        "supply": "999984478387990",
-        "decimals": 6,
-        "mint_authority": null,
-        "freeze_authority": null,
-        "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:03:58.677Z",
-        "rpc_ok": true,
-        "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral."
-        ]
-      },
-      "sources": {
-        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
-        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
-      },
-      "updated_at": "2026-12-04T15:04:03.675Z"
-    },
-    {
-      "rank": 8,
+      "rank": 5,
       "id": "micron-technology-backpack-securities",
       "symbol": "MU",
       "name": "Micron Technology (Backpack Securities)",
       "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
       "image": "https://coin-images.coingecko.com/coins/images/102174045/large/PNG_image.png?1782139114",
-      "price_usd": 713.76,
-      "price_change_24h": -4.15804,
-      "market_cap_usd": 4549595,
-      "volume_24h_usd": 8138112,
-      "volume_mcap_ratio": 1.7888,
+      "price_usd": 727.66,
+      "price_change_24h": -4.31109,
+      "market_cap_usd": 4710033,
+      "volume_24h_usd": 8455071,
+      "volume_mcap_ratio": 1.7951,
       "trending": false,
       "score": 75,
       "verdict": "verified",
@@ -625,28 +380,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "1.79",
-          "reason": "Volume is 1.79x market cap in 24h — very heavy trading for its size.",
+          "value": "1.80",
+          "reason": "Volume is 1.80x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:03.676Z"
+          "at": "2026-12-04T18:22:55.937Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "4549595",
-          "reason": "Market cap $4.55M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "4710033",
+          "reason": "Market cap $4.71M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:03.676Z"
+          "at": "2026-12-04T18:22:55.937Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 20,
-          "value": "8138112",
-          "reason": "24h volume $8.14M — deep liquidity, easy to enter and exit.",
+          "value": "8455071",
+          "reason": "24h volume $8.46M — deep liquidity, easy to enter and exit.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:03.676Z"
+          "at": "2026-12-04T18:22:55.937Z"
         },
         {
           "component": "holder_spread",
@@ -655,29 +410,29 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:04:03.676Z"
+          "at": "2026-12-04T18:22:55.937Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h -4.2%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h -4.3%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:04:03.676Z"
+          "at": "2026-12-04T18:22:55.937Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "6505070485",
+        "supply": "6472860185",
         "decimals": 6,
         "mint_authority": "active",
         "freeze_authority": "active",
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:04:10.794Z",
+        "checked_at": "2026-12-04T18:22:58.185Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
           "Mint authority still active — supply can increase; the team can mint more tokens.",
           "Freeze authority still active — token accounts can be frozen by the authority holder."
         ]
@@ -686,186 +441,103 @@
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:04:15.644Z"
+      "updated_at": "2026-12-04T18:23:03.349Z"
     },
     {
-      "rank": 9,
+      "rank": 6,
+      "id": "vine",
+      "symbol": "VINE",
+      "name": "Vine",
+      "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+      "image": "https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg?1737613523",
+      "price_usd": 0.00782234,
+      "price_change_24h": 4.12668,
+      "market_cap_usd": 7821979,
+      "volume_24h_usd": 12411364,
+      "volume_mcap_ratio": 1.5867,
+      "trending": false,
+      "score": 75,
+      "verdict": "verified",
+      "score_breakdown": [
+        {
+          "component": "volume_spike",
+          "weight": 25,
+          "points": 25,
+          "value": "1.59",
+          "reason": "Volume is 1.59x market cap in 24h — very heavy trading for its size.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:27.264Z"
+        },
+        {
+          "component": "mcap_band",
+          "weight": 20,
+          "points": 20,
+          "value": "7821979",
+          "reason": "Market cap $7.82M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:27.264Z"
+        },
+        {
+          "component": "liquidity",
+          "weight": 20,
+          "points": 20,
+          "value": "12411364",
+          "reason": "24h volume $12.41M — deep liquidity, easy to enter and exit.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:27.264Z"
+        },
+        {
+          "component": "holder_spread",
+          "weight": 20,
+          "points": 10,
+          "value": "unknown",
+          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
+          "source": "Solana RPC getTokenLargestAccounts",
+          "at": "2026-12-04T18:23:27.264Z"
+        },
+        {
+          "component": "freshness",
+          "weight": 15,
+          "points": 0,
+          "value": "24h 4.1%",
+          "reason": "not newly listed (+0).",
+          "source": "CoinGecko /search/trending",
+          "at": "2026-12-04T18:23:27.264Z"
+        }
+      ],
+      "onchain": {
+        "mint_exists": true,
+        "supply": "999954400463727",
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "top10_holder_share": null,
+        "checked_at": "2026-12-04T18:23:29.483Z",
+        "rpc_ok": true,
+        "flags": [
+          "Top-10 holder share could not be read from the RPC (fetch failed) — holder spread scored neutral (10/20) rather than assumed safe."
+        ]
+      },
+      "sources": {
+        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
+        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
+      },
+      "updated_at": "2026-12-04T18:23:34.576Z"
+    },
+    {
+      "rank": 7,
       "id": "coinbase-xstock",
       "symbol": "COINX",
       "name": "Coinbase xStock",
       "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
       "image": "https://coin-images.coingecko.com/coins/images/55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png?1746858187",
-      "price_usd": 95.24,
-      "price_change_24h": -3.26037,
-      "market_cap_usd": 10484598,
-      "volume_24h_usd": 15040590,
-      "volume_mcap_ratio": 1.4345,
+      "price_usd": 91.95,
+      "price_change_24h": -4.55019,
+      "market_cap_usd": 10173627,
+      "volume_24h_usd": 13977255,
+      "volume_mcap_ratio": 1.3739,
       "trending": false,
       "score": 75,
-      "verdict": "verified",
-      "score_breakdown": [
-        {
-          "component": "volume_spike",
-          "weight": 25,
-          "points": 25,
-          "value": "1.43",
-          "reason": "Volume is 1.43x market cap in 24h — very heavy trading for its size.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:16.042Z"
-        },
-        {
-          "component": "mcap_band",
-          "weight": 20,
-          "points": 20,
-          "value": "10484598",
-          "reason": "Market cap $10.48M sits in the sweet spot ($1M–$50M) for long-tail upside.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:16.042Z"
-        },
-        {
-          "component": "liquidity",
-          "weight": 20,
-          "points": 20,
-          "value": "15040590",
-          "reason": "24h volume $15.04M — deep liquidity, easy to enter and exit.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:16.042Z"
-        },
-        {
-          "component": "holder_spread",
-          "weight": 20,
-          "points": 10,
-          "value": "unknown",
-          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
-          "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:05:16.042Z"
-        },
-        {
-          "component": "freshness",
-          "weight": 15,
-          "points": 0,
-          "value": "24h -3.3%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
-          "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:05:16.042Z"
-        }
-      ],
-      "onchain": {
-        "mint_exists": true,
-        "supply": "16906794222353",
-        "decimals": 8,
-        "mint_authority": "active",
-        "freeze_authority": "active",
-        "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:05:22.714Z",
-        "rpc_ok": true,
-        "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
-          "Mint authority still active — supply can increase; the team can mint more tokens.",
-          "Freeze authority still active — token accounts can be frozen by the authority holder."
-        ]
-      },
-      "sources": {
-        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
-        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
-      },
-      "updated_at": "2026-12-04T15:05:27.798Z"
-    },
-    {
-      "rank": 10,
-      "id": "quantum-inu-2",
-      "symbol": "QI",
-      "name": "Quantum Inu",
-      "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
-      "image": "https://coin-images.coingecko.com/coins/images/102179372/large/04a7hhafp6m3mhze5s59jiq5w9i2.?1791614028",
-      "price_usd": 0.00121292,
-      "price_change_24h": 22.85671,
-      "market_cap_usd": 1152887,
-      "volume_24h_usd": 2367423,
-      "volume_mcap_ratio": 2.0535,
-      "trending": false,
-      "score": 74,
-      "verdict": "verified",
-      "score_breakdown": [
-        {
-          "component": "volume_spike",
-          "weight": 25,
-          "points": 25,
-          "value": "2.05",
-          "reason": "Volume is 2.05x market cap in 24h — very heavy trading for its size.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:28.333Z"
-        },
-        {
-          "component": "mcap_band",
-          "weight": 20,
-          "points": 20,
-          "value": "1152887",
-          "reason": "Market cap $1.15M sits in the sweet spot ($1M–$50M) for long-tail upside.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:28.333Z"
-        },
-        {
-          "component": "liquidity",
-          "weight": 20,
-          "points": 15,
-          "value": "2367423",
-          "reason": "24h volume $2.37M — good liquidity.",
-          "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:28.333Z"
-        },
-        {
-          "component": "holder_spread",
-          "weight": 20,
-          "points": 10,
-          "value": "unknown",
-          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
-          "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:03:28.333Z"
-        },
-        {
-          "component": "freshness",
-          "weight": 15,
-          "points": 4,
-          "value": "24h 22.9%",
-          "reason": "up 22.9% in 24h (+4); newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
-          "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:03:28.333Z"
-        }
-      ],
-      "onchain": {
-        "mint_exists": true,
-        "supply": "952614554444898",
-        "decimals": 6,
-        "mint_authority": null,
-        "freeze_authority": null,
-        "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:03:34.581Z",
-        "rpc_ok": true,
-        "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral."
-        ]
-      },
-      "sources": {
-        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
-        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
-      },
-      "updated_at": "2026-12-04T15:03:39.931Z"
-    },
-    {
-      "rank": 11,
-      "id": "pois",
-      "symbol": "POIS",
-      "name": "Pois",
-      "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
-      "image": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
-      "price_usd": 0.00260727,
-      "price_change_24h": 271.26988,
-      "market_cap_usd": 2595145,
-      "volume_24h_usd": 3560975,
-      "volume_mcap_ratio": 1.3722,
-      "trending": false,
-      "score": 74,
       "verdict": "verified",
       "score_breakdown": [
         {
@@ -875,25 +547,25 @@
           "value": "1.37",
           "reason": "Volume is 1.37x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:27.798Z"
+          "at": "2026-12-04T18:23:48.594Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "2595145",
-          "reason": "Market cap $2.60M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "10173627",
+          "reason": "Market cap $10.17M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:27.798Z"
+          "at": "2026-12-04T18:23:48.594Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
-          "points": 15,
-          "value": "3560975",
-          "reason": "24h volume $3.56M — good liquidity.",
+          "points": 20,
+          "value": "13977255",
+          "reason": "24h volume $13.98M — deep liquidity, easy to enter and exit.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:05:27.798Z"
+          "at": "2026-12-04T18:23:48.594Z"
         },
         {
           "component": "holder_spread",
@@ -902,49 +574,133 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:05:27.798Z"
+          "at": "2026-12-04T18:23:48.594Z"
         },
         {
           "component": "freshness",
           "weight": 15,
-          "points": 4,
-          "value": "24h 271.3%",
-          "reason": "up 271.3% in 24h (+4); newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "points": 0,
+          "value": "24h -4.6%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:05:27.798Z"
+          "at": "2026-12-04T18:23:48.594Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "998382793681539",
-        "decimals": 6,
-        "mint_authority": null,
-        "freeze_authority": null,
+        "supply": "16906794222353",
+        "decimals": 8,
+        "mint_authority": "active",
+        "freeze_authority": "active",
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:05:34.473Z",
+        "checked_at": "2026-12-04T18:23:50.215Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral."
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
+          "Mint authority still active — supply can increase; the team can mint more tokens.",
+          "Freeze authority still active — token accounts can be frozen by the authority holder."
         ]
       },
       "sources": {
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:05:39.554Z"
+      "updated_at": "2026-12-04T18:23:55.381Z"
     },
     {
-      "rank": 12,
+      "rank": 8,
+      "id": "fight-2",
+      "symbol": "FIGHT",
+      "name": "FIGHT",
+      "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+      "image": "https://coin-images.coingecko.com/coins/images/70650/large/FIGHT_Token_Icon_200x200.png?1762972217",
+      "price_usd": 0.02083857,
+      "price_change_24h": 0.24871,
+      "market_cap_usd": 42719071,
+      "volume_24h_usd": 55866756,
+      "volume_mcap_ratio": 1.3078,
+      "trending": false,
+      "score": 75,
+      "verdict": "verified",
+      "score_breakdown": [
+        {
+          "component": "volume_spike",
+          "weight": 25,
+          "points": 25,
+          "value": "1.31",
+          "reason": "Volume is 1.31x market cap in 24h — very heavy trading for its size.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:55.381Z"
+        },
+        {
+          "component": "mcap_band",
+          "weight": 20,
+          "points": 20,
+          "value": "42719071",
+          "reason": "Market cap $42.72M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:55.381Z"
+        },
+        {
+          "component": "liquidity",
+          "weight": 20,
+          "points": 20,
+          "value": "55866756",
+          "reason": "24h volume $55.87M — deep liquidity, easy to enter and exit.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:55.381Z"
+        },
+        {
+          "component": "holder_spread",
+          "weight": 20,
+          "points": 10,
+          "value": "unknown",
+          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
+          "source": "Solana RPC getTokenLargestAccounts",
+          "at": "2026-12-04T18:23:55.381Z"
+        },
+        {
+          "component": "freshness",
+          "weight": 15,
+          "points": 0,
+          "value": "24h 0.2%",
+          "reason": "not newly listed (+0).",
+          "source": "CoinGecko /search/trending",
+          "at": "2026-12-04T18:23:55.381Z"
+        }
+      ],
+      "onchain": {
+        "mint_exists": true,
+        "supply": "8944715648365880488",
+        "decimals": 9,
+        "mint_authority": "active",
+        "freeze_authority": null,
+        "top10_holder_share": null,
+        "checked_at": "2026-12-04T18:23:57.468Z",
+        "rpc_ok": true,
+        "flags": [
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
+          "Mint authority still active — supply can increase; the team can mint more tokens."
+        ]
+      },
+      "sources": {
+        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
+        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
+      },
+      "updated_at": "2026-12-04T18:24:02.499Z"
+    },
+    {
+      "rank": 9,
       "id": "costco-ondo-tokenized-stock",
       "symbol": "COSTON",
       "name": "Costco (Ondo Tokenized Stock)",
       "mint": "6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo",
       "image": "https://coin-images.coingecko.com/coins/images/68648/large/coston_160x160.png?1756156219",
-      "price_usd": 1137.2,
-      "price_change_24h": 0.65477,
-      "market_cap_usd": 1371499,
-      "volume_24h_usd": 3600755,
-      "volume_mcap_ratio": 2.6254,
+      "price_usd": 1139.04,
+      "price_change_24h": 1.25867,
+      "market_cap_usd": 1373725,
+      "volume_24h_usd": 3020321,
+      "volume_mcap_ratio": 2.1986,
       "trending": false,
       "score": 70,
       "verdict": "verified",
@@ -953,28 +709,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "2.63",
-          "reason": "Volume is 2.63x market cap in 24h — very heavy trading for its size.",
+          "value": "2.20",
+          "reason": "Volume is 2.20x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:01.436Z"
+          "at": "2026-12-04T18:22:38.020Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "1371499",
+          "value": "1373725",
           "reason": "Market cap $1.37M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:01.436Z"
+          "at": "2026-12-04T18:22:38.020Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 15,
-          "value": "3600755",
-          "reason": "24h volume $3.60M — good liquidity.",
+          "value": "3020321",
+          "reason": "24h volume $3.02M — good liquidity.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:03:01.436Z"
+          "at": "2026-12-04T18:22:38.020Z"
         },
         {
           "component": "holder_spread",
@@ -983,16 +739,16 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:03:01.436Z"
+          "at": "2026-12-04T18:22:38.020Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h 0.7%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h 1.3%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:03:01.436Z"
+          "at": "2026-12-04T18:22:38.020Z"
         }
       ],
       "onchain": {
@@ -1002,10 +758,10 @@
         "mint_authority": "active",
         "freeze_authority": "active",
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:03:08.355Z",
+        "checked_at": "2026-12-04T18:22:40.797Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
           "Mint authority still active — supply can increase; the team can mint more tokens.",
           "Freeze authority still active — token accounts can be frozen by the authority holder."
         ]
@@ -1014,20 +770,20 @@
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:03:20.370Z"
+      "updated_at": "2026-12-04T18:22:47.705Z"
     },
     {
-      "rank": 13,
-      "id": "paid",
-      "symbol": "PAID",
-      "name": "Paid",
-      "mint": "98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump",
-      "image": "https://coin-images.coingecko.com/coins/images/102178845/large/paid.jpg?1790453410",
-      "price_usd": 0.00113467,
-      "price_change_24h": -7.2714,
-      "market_cap_usd": 1066641,
-      "volume_24h_usd": 1757881,
-      "volume_mcap_ratio": 1.6481,
+      "rank": 10,
+      "id": "quantum-inu-2",
+      "symbol": "QI",
+      "name": "Quantum Inu",
+      "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+      "image": "https://coin-images.coingecko.com/coins/images/102179372/large/04a7hhafp6m3mhze5s59jiq5w9i2.?1791614028",
+      "price_usd": 0.00106482,
+      "price_change_24h": -51.57345,
+      "market_cap_usd": 1014366,
+      "volume_24h_usd": 1844609,
+      "volume_mcap_ratio": 1.8185,
       "trending": false,
       "score": 70,
       "verdict": "verified",
@@ -1036,28 +792,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "1.65",
-          "reason": "Volume is 1.65x market cap in 24h — very heavy trading for its size.",
+          "value": "1.82",
+          "reason": "Volume is 1.82x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:15.644Z"
+          "at": "2026-12-04T18:22:47.705Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "1066641",
-          "reason": "Market cap $1.07M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "1014366",
+          "reason": "Market cap $1.01M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:15.644Z"
+          "at": "2026-12-04T18:22:47.705Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 15,
-          "value": "1757881",
-          "reason": "24h volume $1.76M — good liquidity.",
+          "value": "1844609",
+          "reason": "24h volume $1.84M — good liquidity.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:15.644Z"
+          "at": "2026-12-04T18:22:47.705Z"
         },
         {
           "component": "holder_spread",
@@ -1066,49 +822,49 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:04:15.644Z"
+          "at": "2026-12-04T18:22:47.705Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h -7.3%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h -51.6%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:04:15.644Z"
+          "at": "2026-12-04T18:22:47.705Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "808921914799522",
+        "supply": "952613589975978",
         "decimals": 6,
         "mint_authority": null,
         "freeze_authority": null,
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:04:22.907Z",
+        "checked_at": "2026-12-04T18:22:50.169Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral."
+          "Top-10 holder share could not be read from the RPC (fetch failed) — holder spread scored neutral (10/20) rather than assumed safe."
         ]
       },
       "sources": {
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:04:27.940Z"
+      "updated_at": "2026-12-04T18:22:55.936Z"
     },
     {
-      "rank": 14,
-      "id": "elizaos",
-      "symbol": "ELIZAOS",
-      "name": "ElizaOS",
-      "mint": "DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA",
-      "image": "https://coin-images.coingecko.com/coins/images/70556/large/elizaOS_token_logo_high_quality.png?1763494093",
-      "price_usd": 0.00022673,
-      "price_change_24h": -2.97498,
-      "market_cap_usd": 1696412,
-      "volume_24h_usd": 2710853,
-      "volume_mcap_ratio": 1.598,
+      "rank": 11,
+      "id": "sk-hynix-backpack-securities",
+      "symbol": "SKHY",
+      "name": "SK Hynix (Backpack Securities)",
+      "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+      "image": "https://coin-images.coingecko.com/coins/images/102174381/large/images_%281%29.png?1783504523",
+      "price_usd": 132.99,
+      "price_change_24h": -4.89499,
+      "market_cap_usd": 2900029,
+      "volume_24h_usd": 4821838,
+      "volume_mcap_ratio": 1.6627,
       "trending": false,
       "score": 70,
       "verdict": "verified",
@@ -1117,28 +873,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "1.60",
-          "reason": "Volume is 1.60x market cap in 24h — very heavy trading for its size.",
+          "value": "1.66",
+          "reason": "Volume is 1.66x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:27.940Z"
+          "at": "2026-12-04T18:23:03.349Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "1696412",
-          "reason": "Market cap $1.70M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "2900029",
+          "reason": "Market cap $2.90M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:27.940Z"
+          "at": "2026-12-04T18:23:03.349Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 15,
-          "value": "2710853",
-          "reason": "24h volume $2.71M — good liquidity.",
+          "value": "4821838",
+          "reason": "24h volume $4.82M — good liquidity.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:27.940Z"
+          "at": "2026-12-04T18:23:03.349Z"
         },
         {
           "component": "holder_spread",
@@ -1147,29 +903,112 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:04:27.940Z"
+          "at": "2026-12-04T18:23:03.349Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h -3.0%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h -4.9%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:04:27.940Z"
+          "at": "2026-12-04T18:23:03.349Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "9748295970281496289",
+        "supply": "21786745069",
+        "decimals": 6,
+        "mint_authority": "active",
+        "freeze_authority": "active",
+        "top10_holder_share": null,
+        "checked_at": "2026-12-04T18:23:05.207Z",
+        "rpc_ok": true,
+        "flags": [
+          "Top-10 holder share could not be read from the RPC (fetch failed) — holder spread scored neutral (10/20) rather than assumed safe.",
+          "Mint authority still active — supply can increase; the team can mint more tokens.",
+          "Freeze authority still active — token accounts can be frozen by the authority holder."
+        ]
+      },
+      "sources": {
+        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
+        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
+      },
+      "updated_at": "2026-12-04T18:23:10.936Z"
+    },
+    {
+      "rank": 12,
+      "id": "elizaos",
+      "symbol": "ELIZAOS",
+      "name": "ElizaOS",
+      "mint": "DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA",
+      "image": "https://coin-images.coingecko.com/coins/images/70556/large/elizaOS_token_logo_high_quality.png?1763494093",
+      "price_usd": 0.0002117,
+      "price_change_24h": -4.42189,
+      "market_cap_usd": 1584012,
+      "volume_24h_usd": 2298342,
+      "volume_mcap_ratio": 1.451,
+      "trending": false,
+      "score": 70,
+      "verdict": "verified",
+      "score_breakdown": [
+        {
+          "component": "volume_spike",
+          "weight": 25,
+          "points": 25,
+          "value": "1.45",
+          "reason": "Volume is 1.45x market cap in 24h — very heavy trading for its size.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:34.576Z"
+        },
+        {
+          "component": "mcap_band",
+          "weight": 20,
+          "points": 20,
+          "value": "1584012",
+          "reason": "Market cap $1.58M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:34.576Z"
+        },
+        {
+          "component": "liquidity",
+          "weight": 20,
+          "points": 15,
+          "value": "2298342",
+          "reason": "24h volume $2.30M — good liquidity.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:34.576Z"
+        },
+        {
+          "component": "holder_spread",
+          "weight": 20,
+          "points": 10,
+          "value": "unknown",
+          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
+          "source": "Solana RPC getTokenLargestAccounts",
+          "at": "2026-12-04T18:23:34.576Z"
+        },
+        {
+          "component": "freshness",
+          "weight": 15,
+          "points": 0,
+          "value": "24h -4.4%",
+          "reason": "not newly listed (+0).",
+          "source": "CoinGecko /search/trending",
+          "at": "2026-12-04T18:23:34.576Z"
+        }
+      ],
+      "onchain": {
+        "mint_exists": true,
+        "supply": "9731377986241496289",
         "decimals": 9,
         "mint_authority": "active",
         "freeze_authority": null,
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:04:34.895Z",
+        "checked_at": "2026-12-04T18:23:36.408Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
           "Mint authority still active — supply can increase; the team can mint more tokens."
         ]
       },
@@ -1177,20 +1016,20 @@
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:04:40.011Z"
+      "updated_at": "2026-12-04T18:23:41.532Z"
     },
     {
-      "rank": 15,
+      "rank": 13,
       "id": "mcdonald-s-xstock",
       "symbol": "MCDX",
       "name": "McDonald's xStock",
       "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
       "image": "https://coin-images.coingecko.com/coins/images/55625/large/Ticker_MCD__Company_Name_McDonalds__size_200x200_2x.png?1746862066",
-      "price_usd": 289.47,
-      "price_change_24h": 2.09794,
-      "market_cap_usd": 2078702,
-      "volume_24h_usd": 3082993,
-      "volume_mcap_ratio": 1.4831,
+      "price_usd": 290.46,
+      "price_change_24h": 1.70273,
+      "market_cap_usd": 1875530,
+      "volume_24h_usd": 2604153,
+      "volume_mcap_ratio": 1.3885,
       "trending": false,
       "score": 70,
       "verdict": "verified",
@@ -1199,28 +1038,28 @@
           "component": "volume_spike",
           "weight": 25,
           "points": 25,
-          "value": "1.48",
-          "reason": "Volume is 1.48x market cap in 24h — very heavy trading for its size.",
+          "value": "1.39",
+          "reason": "Volume is 1.39x market cap in 24h — very heavy trading for its size.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:51.298Z"
+          "at": "2026-12-04T18:23:41.532Z"
         },
         {
           "component": "mcap_band",
           "weight": 20,
           "points": 20,
-          "value": "2078702",
-          "reason": "Market cap $2.08M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "value": "1875530",
+          "reason": "Market cap $1.88M sits in the sweet spot ($1M–$50M) for long-tail upside.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:51.298Z"
+          "at": "2026-12-04T18:23:41.532Z"
         },
         {
           "component": "liquidity",
           "weight": 20,
           "points": 15,
-          "value": "3082993",
-          "reason": "24h volume $3.08M — good liquidity.",
+          "value": "2604153",
+          "reason": "24h volume $2.60M — good liquidity.",
           "source": "CoinGecko /coins/markets",
-          "at": "2026-12-04T15:04:51.298Z"
+          "at": "2026-12-04T18:23:41.532Z"
         },
         {
           "component": "holder_spread",
@@ -1229,29 +1068,29 @@
           "value": "unknown",
           "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
           "source": "Solana RPC getTokenLargestAccounts",
-          "at": "2026-12-04T15:04:51.298Z"
+          "at": "2026-12-04T18:23:41.532Z"
         },
         {
           "component": "freshness",
           "weight": 15,
           "points": 0,
-          "value": "24h 2.1%",
-          "reason": "newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only.",
+          "value": "24h 1.7%",
+          "reason": "not newly listed (+0).",
           "source": "CoinGecko /search/trending",
-          "at": "2026-12-04T15:04:51.298Z"
+          "at": "2026-12-04T18:23:41.532Z"
         }
       ],
       "onchain": {
         "mint_exists": true,
-        "supply": "5463683299554",
+        "supply": "5463683299552",
         "decimals": 8,
         "mint_authority": "active",
         "freeze_authority": "active",
         "top10_holder_share": null,
-        "checked_at": "2026-12-04T15:04:59.037Z",
+        "checked_at": "2026-12-04T18:23:43.447Z",
         "rpc_ok": true,
         "flags": [
-          "Top-10 holder share could not be read from the RPC — holder spread scored neutral.",
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe.",
           "Mint authority still active — supply can increase; the team can mint more tokens.",
           "Freeze authority still active — token accounts can be frozen by the authority holder."
         ]
@@ -1260,11 +1099,173 @@
         "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
         "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
       },
-      "updated_at": "2026-12-04T15:05:04.560Z"
+      "updated_at": "2026-12-04T18:23:48.594Z"
+    },
+    {
+      "rank": 14,
+      "id": "float",
+      "symbol": "FLOAT",
+      "name": "FLOAT",
+      "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+      "image": "https://coin-images.coingecko.com/coins/images/102179914/large/b8o2ikjsmltstd4cpe8dd88pfdk1.?1793346521",
+      "price_usd": 0.00126012,
+      "price_change_24h": -11.57483,
+      "market_cap_usd": 1040135,
+      "volume_24h_usd": 1315881,
+      "volume_mcap_ratio": 1.2651,
+      "trending": false,
+      "score": 70,
+      "verdict": "verified",
+      "score_breakdown": [
+        {
+          "component": "volume_spike",
+          "weight": 25,
+          "points": 25,
+          "value": "1.27",
+          "reason": "Volume is 1.27x market cap in 24h — very heavy trading for its size.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:24:02.499Z"
+        },
+        {
+          "component": "mcap_band",
+          "weight": 20,
+          "points": 20,
+          "value": "1040135",
+          "reason": "Market cap $1.04M sits in the sweet spot ($1M–$50M) for long-tail upside.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:24:02.499Z"
+        },
+        {
+          "component": "liquidity",
+          "weight": 20,
+          "points": 15,
+          "value": "1315881",
+          "reason": "24h volume $1.32M — good liquidity.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:24:02.499Z"
+        },
+        {
+          "component": "holder_spread",
+          "weight": 20,
+          "points": 10,
+          "value": "unknown",
+          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
+          "source": "Solana RPC getTokenLargestAccounts",
+          "at": "2026-12-04T18:24:02.499Z"
+        },
+        {
+          "component": "freshness",
+          "weight": 15,
+          "points": 0,
+          "value": "24h -11.6%",
+          "reason": "not newly listed (+0).",
+          "source": "CoinGecko /search/trending",
+          "at": "2026-12-04T18:24:02.499Z"
+        }
+      ],
+      "onchain": {
+        "mint_exists": true,
+        "supply": "825427123043945",
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "top10_holder_share": null,
+        "checked_at": "2026-12-04T18:24:04.537Z",
+        "rpc_ok": true,
+        "flags": [
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe."
+        ]
+      },
+      "sources": {
+        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
+        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
+      },
+      "updated_at": "2026-12-04T18:24:09.645Z"
+    },
+    {
+      "rank": 15,
+      "id": "paid",
+      "symbol": "PAID",
+      "name": "Paid",
+      "mint": "98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump",
+      "image": "https://coin-images.coingecko.com/coins/images/102178845/large/paid.jpg?1790453410",
+      "price_usd": 0.00101804,
+      "price_change_24h": -17.19494,
+      "market_cap_usd": 957547,
+      "volume_24h_usd": 1572488,
+      "volume_mcap_ratio": 1.6422,
+      "trending": false,
+      "score": 64,
+      "verdict": "verified",
+      "score_breakdown": [
+        {
+          "component": "volume_spike",
+          "weight": 25,
+          "points": 25,
+          "value": "1.64",
+          "reason": "Volume is 1.64x market cap in 24h — very heavy trading for its size.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:10.936Z"
+        },
+        {
+          "component": "mcap_band",
+          "weight": 20,
+          "points": 14,
+          "value": "957547",
+          "reason": "Market cap $957.5k is at the edge of the target band ($500k–$1M or $50M–$150M).",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:10.936Z"
+        },
+        {
+          "component": "liquidity",
+          "weight": 20,
+          "points": 15,
+          "value": "1572488",
+          "reason": "24h volume $1.57M — good liquidity.",
+          "source": "CoinGecko /coins/markets",
+          "at": "2026-12-04T18:23:10.936Z"
+        },
+        {
+          "component": "holder_spread",
+          "weight": 20,
+          "points": 10,
+          "value": "unknown",
+          "reason": "Top-10 holder share could not be verified on-chain, so this is scored neutral (10/20) rather than assumed safe.",
+          "source": "Solana RPC getTokenLargestAccounts",
+          "at": "2026-12-04T18:23:10.936Z"
+        },
+        {
+          "component": "freshness",
+          "weight": 15,
+          "points": 0,
+          "value": "24h -17.2%",
+          "reason": "not newly listed (+0).",
+          "source": "CoinGecko /search/trending",
+          "at": "2026-12-04T18:23:10.936Z"
+        }
+      ],
+      "onchain": {
+        "mint_exists": true,
+        "supply": "808843066751818",
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "top10_holder_share": null,
+        "checked_at": "2026-12-04T18:23:13.251Z",
+        "rpc_ok": true,
+        "flags": [
+          "Top-10 holder share could not be read from the RPC (HTTP 429) — holder spread scored neutral (10/20) rather than assumed safe."
+        ]
+      },
+      "sources": {
+        "coingecko": "CoinGecko /coins/markets + /coins/{id} (+ /search/trending)",
+        "solana": "Solana RPC https://api.mainnet-beta.solana.com getAccountInfo/getTokenSupply/getTokenLargestAccounts"
+      },
+      "updated_at": "2026-12-04T18:23:19.285Z"
     }
   ],
   "scan_notes": [
-    "Freshness is partial on Demo tier: /coins/list/new is Analyst-only, so the newly-listed +3 is scored 0 with a reason on every token.",
+    "CoinGecko Analyst (Pro) key in use — host pro-api.coingecko.com, 500k calls/mo, 500 RPM; /coins/list/new available for the freshness check.",
     "Candidate filter: mcap $100k–$150M, 24h volume ≥$20k, stablecoins/wrapped excluded (38 removed); ranked by volume/mcap ratio, top 15 scanned."
   ]
 }

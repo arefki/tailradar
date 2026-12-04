@@ -2,7 +2,7 @@
 // Observe (CoinGecko) -> Verify (Solana RPC, read-only) -> Score -> Write public/radar.json
 // Run: node agent/run-scan.mjs   (from the tailradar/ directory)
 // Free tier only. No mainnet tx, no SOL spent. Keys only in .env (never committed).
-// Allowed network hosts: api.coingecko.com + the Solana RPC URL from env. Nothing else.
+// Allowed network hosts: api.coingecko.com / pro-api.coingecko.com + the Solana RPC URL from env. Nothing else.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,8 +13,6 @@ const TAILRADAR = dirname(ROOT);                               // tailradar/
 const CACHE_DIR = join(ROOT, '.cache');
 const OUT_JSON = join(TAILRADAR, 'public', 'radar.json');
 const LOG_FILE = join(ROOT, 'last-scan.log');
-
-const CG_BASE = 'https://api.coingecko.com/api/v3';
 
 // ---------------------------------------------------------------- env
 function loadEnv() {
@@ -41,7 +39,11 @@ const SCAN_MAX_TOKENS = Math.max(1, parseInt(env.SCAN_MAX_TOKENS || '15', 10) ||
 
 const HAS_KEY = CG_API_KEY.length > 0;
 const LOOKS_PRO = HAS_KEY && CG_API_KEY.startsWith('CG-');
-const TIER = HAS_KEY ? 'demo-key' : 'keyless-demo';
+// Pro keys (incl. the free hackathon Analyst key) use the Pro host + header.
+// Demo keys use the Demo host + header. Keyless uses the Demo host, no header.
+const CG_BASE = LOOKS_PRO ? 'https://pro-api.coingecko.com/api/v3' : 'https://api.coingecko.com/api/v3';
+const CG_KEY_HEADER = LOOKS_PRO ? 'x-cg-pro-api-key' : 'x-cg-demo-api-key';
+const TIER = LOOKS_PRO ? 'analyst-pro' : (HAS_KEY ? 'demo-key' : 'keyless-demo');
 // Throttle between CoinGecko calls: keyless ~5/min shared -> 12s; key set -> 2s (conservative 30/min).
 const CG_DELAY_MS = HAS_KEY ? 2000 : 12000;
 const RPC_DELAY_MS = 300;
@@ -90,7 +92,7 @@ async function cgGet(path, { cacheName = null, ttlMs = CG_TTL_MS } = {}) {
   if (wait > 0) await sleep(wait);
   lastCgCall = Date.now();
   const headers = { accept: 'application/json' };
-  if (HAS_KEY) headers['x-cg-demo-api-key'] = CG_API_KEY;
+  if (HAS_KEY) headers[CG_KEY_HEADER] = CG_API_KEY;
   const endpoint = path.split('?')[0];
   for (let attempt = 0; attempt < 2; attempt++) {
     cgStats.calls_used++;
@@ -221,13 +223,14 @@ function scoreHolderSpread(top10) {
   if (top10 <= 0.50) return { points: 10, reason: `Top 10 holders own ${pct}% of supply — fairly concentrated.` };
   return { points: 3, reason: `Top 10 holders own ${pct}% of supply — very concentrated, a few wallets can move the price.` };
 }
-function scoreFreshness({ trending, change24h }) {
+function scoreFreshness({ trending, change24h, newlyListed }) {
   let points = 0;
   const parts = [];
   if (trending) { points += 8; parts.push('trending on CoinGecko right now (+8)'); }
   if (change24h > 5) { points += 4; parts.push(`up ${change24h.toFixed(1)}% in 24h (+4)`); }
-  // Newly-listed (+3) needs /coins/list/new — Analyst-only; 0 on Demo, documented.
-  parts.push('newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only');
+  if (newlyListed) { points += 3; parts.push('newly listed on CoinGecko (+3)'); }
+  else if (LOOKS_PRO) { parts.push('not newly listed (+0)'); }
+  else { parts.push('newly-listed check unavailable on Demo tier (+0) — /coins/list/new is Analyst-only'); }
   return { points: Math.min(points, 15), reason: parts.join('; ') + '.' };
 }
 function fmtMoney(n) {
@@ -263,13 +266,13 @@ function isStableOrWrapped(c) {
 // ---------------------------------------------------------------- main
 async function main() {
   console.log(`TailRadar scan ${scanId} — ${nowIso()} UTC / ${wibIso()} WIB`);
-  console.log(`CoinGecko tier: ${TIER}${LOOKS_PRO ? ' (key looks like a Pro key — still using the Demo host api.coingecko.com; use a Demo key instead)' : ''}`);
+  console.log(`CoinGecko tier: ${TIER} (host: ${CG_BASE})`);
   console.log(`Solana RPC: ${SOLANA_RPC_URL}`);
   console.log(`Pages: ${SCAN_PAGES}, max tokens: ${SCAN_MAX_TOKENS}, CG delay: ${CG_DELAY_MS / 1000}s, cache TTL: ${CG_TTL_MS / 1000}s`);
   const notes = [];
 
-  if (LOOKS_PRO) notes.push('CG_API_KEY looks like a Pro key (starts with CG-) — the runner still uses the Demo host api.coingecko.com; use a Demo/Analyst key instead.');
-  notes.push('Freshness is partial on Demo tier: /coins/list/new is Analyst-only, so the newly-listed +3 is scored 0 with a reason on every token.');
+  if (LOOKS_PRO) notes.push('CoinGecko Analyst (Pro) key in use — host pro-api.coingecko.com, 500k calls/mo, 500 RPM; /coins/list/new available for the freshness check.');
+  else notes.push('Freshness is partial on Demo tier: /coins/list/new is Analyst-only, so the newly-listed +3 is scored 0 with a reason on every token.');
 
   // 1) markets pages
   let markets = [];
@@ -297,6 +300,18 @@ async function main() {
     logLine(`[cg] trending coins: ${trendingIds.size}`);
   } else {
     notes.push(`CoinGecko /search/trending failed (${tr.status || ''} ${tr.error || ''}) — freshness trending bonus scored 0.`);
+  }
+
+  // 2b) newly-listed (Analyst-only endpoint) — feeds the freshness +3
+  let newlyListedIds = new Set();
+  if (LOOKS_PRO) {
+    const nl = await cgGet('/coins/list/new', { cacheName: 'list-new', ttlMs: DETAIL_TTL_MS });
+    if (nl.ok && Array.isArray(nl.data)) {
+      for (const c of nl.data) if (c?.id) newlyListedIds.add(c.id);
+      logLine(`[cg] newly-listed coins: ${newlyListedIds.size}`);
+    } else {
+      notes.push(`CoinGecko /coins/list/new failed (${nl.status || ''} ${nl.error || ''}) — newly-listed +3 scored 0 for this scan.`);
+    }
   }
 
   // 3) candidate selection
@@ -419,7 +434,7 @@ async function main() {
     const bMcap = scoreMcapBand(mcap);
     const bLiq = scoreLiquidity(vol);
     const bHold = scoreHolderSpread(top10);
-    const bFresh = scoreFreshness({ trending, change24h });
+    const bFresh = scoreFreshness({ trending, change24h, newlyListed: newlyListedIds.has(c.id) });
     const breakdown = [
       { component: 'volume_spike', weight: 25, points: bVol.points, value: ratio.toFixed(2), reason: bVol.reason, source: 'CoinGecko /coins/markets', at },
       { component: 'mcap_band', weight: 20, points: bMcap.points, value: String(Math.round(mcap)), reason: bMcap.reason, source: 'CoinGecko /coins/markets', at },
