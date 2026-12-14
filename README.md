@@ -3,7 +3,7 @@
 **Hackathon:** [Long Tail: CoinGecko API Hackathon on Solana](https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data/) (Superteam Earn)
 **Track:** AI Agents — "Long Tail: AI Agents with CoinGecko Data"
 **Deadline:** 15 Dec 2026 23:59 UTC (16 Dec 2026 06:59 WIB) · **Results:** 22 Dec 2026
-**Status:** v1 working end-to-end (built 4–5 Dec 2026). NOT submitted yet.
+**Status:** v1 working end-to-end (built 4–5 Dec 2026). Submitted to Superteam Earn on 9 Dec 2026.
 
 ## What it is
 
